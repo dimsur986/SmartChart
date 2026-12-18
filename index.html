@@ -4,12 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SMART CHART · Clinical Calculator</title>
-<meta name="claude:search" content="Kalkulator klinis dua langkah untuk menghitung BSA (Du Bois), dosis per BB atau BSA, pengenceran obat, serta kecepatan infus dan tetesan. Ada lembar cetak A4 dengan kolom petugas. Prototipe referensi aritmetika, tanpa server, mirip kalkulator dosis keperawatan.">
+<meta name="claude:search" content="Lembar hitung obat anestesi dan intensif berdasarkan berat badan: tabel dosis ke cc/jam untuk obat vasoaktif dan obat khusus, plus tata cara pengoplosan di bawah nama tiap obat. Ada pilihan obat, mode gelap atau terang, dan lembar cetak A4. Prototipe, tanpa server.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
-:root{--bg:#f0f5f0;--cd:#fff;--ink:#142b20;--mut:#42594b;--br:#b9cbbf;--g:#134322;--y:#f8c314;--acc:#134322;--wb:#fff5cc;--wt:#523b10;--er:#901c1c;--ebg:#fde8e8;--rs:#134322;--rt:#d5fde1;--ok:#1d6b3a;--ong:#134322;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-:root{color-scheme:light}:root[data-theme="dark"]{color-scheme:dark}
-:root[data-theme="dark"]{--bg:#0d1912;--cd:#15261c;--ink:#e8f3ea;--mut:#a9c0b0;--br:#36533f;--g:#0a2415;--acc:#f8c314;--wb:#3a2f10;--wt:#f5dfa0;--er:#ff9d9d;--ebg:#3a1a1a;--rs:#0a2415;--ok:#7fd69b}
+:root{--bg:#f0f5f0;--cd:#fff;--ink:#142b20;--mut:#42594b;--br:#b9cbbf;--g:#134322;--y:#f8c314;--acc:#134322;--wb:#fff5cc;--wt:#523b10;--er:#901c1c;--ebg:#fde8e8;--rt:#d5fde1;--ong:#134322;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0d1912;--cd:#15261c;--ink:#e8f3ea;--mut:#a9c0b0;--br:#36533f;--g:#0a2415;--acc:#f8c314;--wb:#3a2f10;--wt:#f5dfa0;--er:#ff9d9d;--ebg:#3a1a1a}
 html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-variant-numeric:tabular-nums}
@@ -20,81 +19,77 @@ header{background:var(--g);padding:16px 20px;display:flex;align-items:center;gap
 header h1{margin:0;color:#fff;font-size:20px;line-height:1.2}
 header small{color:var(--rt);font-size:11px;letter-spacing:1px;display:block}
 .tag{margin-left:auto;color:var(--rt);font-size:12px;border:1px solid #3d6b4c;border-radius:999px;padding:3px 10px}
+.tg{min-height:44px;border:1px solid #3d6b4c;border-radius:999px;background:transparent;color:var(--rt);font:600 13px Inter,system-ui,sans-serif;padding:0 14px;cursor:pointer}
 nav.st{display:flex;align-items:center;gap:8px;padding:10px 20px;background:var(--cd);border-bottom:1px solid var(--br)}
 nav.st button{display:flex;align-items:center;gap:8px;min-height:44px;border:0;background:none;color:var(--ink);font:600 13px Inter,system-ui,sans-serif;cursor:pointer;padding:0 4px}
-nav.st button:disabled{color:var(--mut);cursor:not-allowed;opacity:.8}
+nav.st button:disabled{color:var(--mut);cursor:not-allowed}
 .dot{width:26px;height:26px;border-radius:13px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;background:var(--br);color:var(--ong)}
 nav.st [aria-current="step"] .dot{background:var(--y)}
 nav.st .done .dot{background:var(--g);color:#fff}
 .ln{flex:1;height:2px;background:var(--br)}
 main{padding:20px;display:flex;flex-direction:column;gap:16px}
-main[hidden]{display:none}
 h2{margin:0;font-size:26px;color:var(--acc)}
 h3{margin:0;font-size:16px;color:var(--acc)}
-.mut{color:var(--mut);font-size:14px;margin:0}
+.mut{color:var(--mut);font-size:14px;margin:0}.sub{font-size:12px;color:var(--mut)}
 .card{background:var(--cd);border:1px solid var(--br);border-radius:14px;padding:16px}
 .row2{display:flex;gap:12px}.row2>*{flex:1;min-width:0}
 label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
 input,select,textarea{width:100%;min-height:48px;border:1.5px solid var(--br);border-radius:10px;padding:8px 12px;font:500 16px Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;background:var(--cd);color:var(--ink)}
 textarea{min-height:72px;resize:vertical}
-input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--y);outline-offset:2px}
-input[readonly]{background:var(--bg);color:var(--mut)}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
 .big input{height:56px;font-size:20px}
 .btn{min-height:48px;border-radius:12px;font:600 15px Inter,system-ui,sans-serif;cursor:pointer;padding:0 16px;border:1.5px solid var(--acc);background:var(--cd);color:var(--acc)}
 .pri{background:var(--y);border-color:var(--y);color:var(--ong);font-weight:700;font-size:16px;width:100%;min-height:52px}
 .pri:disabled{opacity:.5;cursor:not-allowed}
-.chip{min-height:36px;border-radius:999px;border:1px solid var(--br);background:var(--bg);color:var(--ink);padding:0 12px;font:600 13px Inter,system-ui,sans-serif;cursor:pointer}
+.chip{min-height:40px;border-radius:999px;border:1px solid var(--br);background:var(--cd);color:var(--ink);padding:0 12px;font:600 13px Inter,system-ui,sans-serif;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--y);border-color:var(--y);color:var(--ong)}
 .acts{display:flex;gap:10px;flex-wrap:wrap}.acts .btn{flex:1}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
 .warn{background:var(--wb);color:var(--wt);border-radius:10px;padding:10px 14px;font-size:13px}
-.warn ul{margin:0;padding-left:18px}.warn[hidden]{display:none}
-.bad{background:var(--ebg);color:var(--er)}
-.sim{display:inline-block;background:var(--y);color:var(--ong);font-size:11px;font-weight:700;letter-spacing:.5px;border-radius:6px;padding:2px 8px}
-.sim[hidden]{display:none}
-.rs{background:var(--rs);border-radius:14px;padding:16px;color:var(--rt)}
-.rs .v{color:var(--y);font-size:38px;font-weight:700;line-height:1.1}
-.rs .u{font-size:14px;font-weight:600}
+.warn ul{margin:0;padding-left:18px}.bad{background:var(--ebg);color:var(--er)}
+.sim{display:inline-block;background:var(--y);color:var(--ong);font-size:11px;font-weight:700;border-radius:6px;padding:2px 8px}
+.rs{background:var(--g);border:1px solid var(--br);border-radius:14px;padding:16px;color:var(--rt)}
+.rs .v{color:var(--y);font-size:38px;font-weight:700;line-height:1.1}.rs .u{font-size:14px;font-weight:600}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .tile{background:var(--cd);border:1px solid var(--br);border-radius:12px;padding:12px}
 .tile b{display:block;font-size:24px}.tile span{font-size:12px;color:var(--mut)}
 details{background:var(--cd);border:1px solid var(--br);border-radius:14px}
 summary{min-height:52px;padding:12px 16px;font-weight:700;color:var(--acc);cursor:pointer;display:flex;align-items:center;gap:8px}
-.fg{padding:0 16px 16px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.fg .w{grid-column:1/-1}
+.fg{padding:0 16px 16px;display:grid;grid-template-columns:1fr 1fr;gap:12px}.fg .w{grid-column:1/-1}
 .al{border-color:#d9a400!important;background:var(--wb)!important}
 .pill{background:var(--y);color:var(--ong);font-weight:700;font-size:12px;border-radius:999px;padding:2px 10px;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pill[hidden]{display:none}
 .ctx{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--g);color:#fff;padding:10px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
-.ctx b{font-size:17px;color:var(--y)}.ctx span.k{font-size:11px;color:var(--rt);display:block}
+.ctx b{font-size:17px;color:var(--y)}.ctx .k{font-size:11px;color:var(--rt);display:block}
 .ctx .btn{margin-left:auto;min-height:44px;background:transparent;color:#fff;border-color:#6a9478}
-.mod h3{display:flex;gap:10px;align-items:center;margin-bottom:12px}
-.num{width:28px;height:28px;border-radius:14px;background:var(--g);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:14px}
-:root[data-theme="dark"] .num,.num{background:var(--g);border:1px solid var(--br)}
-.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
-.r{background:var(--rs);border-radius:12px;padding:12px;color:var(--rt);font-size:12px}
-.r b{display:block;color:var(--y);font-size:26px;line-height:1.2}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}
-.sl{display:flex;gap:8px;align-items:center;margin-top:8px}
-.sl input[type=range]{min-height:44px;padding:0;flex:1;accent-color:#d9a400}
-.sl .btn{min-width:48px;padding:0}
-.fm{display:none;margin-top:10px;font:500 13px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border-radius:8px;padding:10px;color:var(--ink);overflow-x:auto}
-body.dcm .fm{display:block}
-.tg{min-height:44px;border:1px solid #3d6b4c;border-radius:999px;background:transparent;color:var(--rt);font:600 13px Inter,system-ui,sans-serif;padding:0 14px;cursor:pointer}
+#dl{display:flex;flex-direction:column;gap:12px}
+.dc{background:var(--cd);border:1px solid var(--br);border-radius:14px;padding:14px}
+.dh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.dh .cc{font-size:13px;font-weight:600;color:var(--mut)}
+.gd{background:var(--bg);border-radius:10px;padding:10px 12px;margin:8px 0 10px;font-size:12.5px;line-height:1.45}
+.gd b.t{display:block;color:var(--acc);font-size:12px;letter-spacing:.3px;margin-bottom:4px}
+.gd dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:2px 10px}.gd dt{color:var(--mut);font-weight:600}.gd dd{margin:0}
+.cap{font-size:12px;color:var(--mut);font-weight:600;margin-bottom:6px}
+.cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:6px}
+.cell{border:1px solid var(--br);border-radius:8px;padding:6px 8px;display:flex;flex-direction:column}
+.cell span{font-size:12px;color:var(--mut)}.cell b{font-size:17px}
+.sp{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:8px 0;border-top:1px solid var(--br);font-size:13.5px}
+.sp b{font-size:17px;white-space:nowrap}.sp i{font-style:normal;color:var(--mut);font-size:12px;margin-left:4px}
 .po{display:none}
-.sw{display:flex;align-items:center;gap:10px;min-height:44px}.sw input{width:22px;min-height:22px;height:22px}
-.sub{font-size:12px;color:var(--mut)}
 [hidden]{display:none!important}
-@media (max-width:480px){.fg{grid-template-columns:1fr}.tiles{gap:8px}.tile b{font-size:20px}}
+@media (max-width:480px){.fg{grid-template-columns:1fr}.tile b{font-size:20px}}
 @media print{
- @page{size:A4;margin:12mm}
- body{background:#fff;color:#000;font-size:11pt}body::before{display:none}
- :root,:root[data-theme="dark"]{color-scheme:light;--cd:#fff;--ink:#000;--mut:#333;--br:#999;--bg:#fff;--g:#fff;--rs:#fff;--rt:#000;--y:#000;--acc:#000;--wb:#fff;--wt:#000}
- .np,header,nav.st,#p1,.sl,.chips,.btn,.acts{display:none!important}
- #p2{display:flex!important}.po{display:block}
- .ctx{position:static;color:#000;background:#fff;border:1px solid #000;border-radius:8px}.ctx b,.r b,.rs .v{color:#000}.ctx span.k{color:#333}
- .r{border:1px solid #000}.card{break-inside:avoid;border-color:#000}
- input,select,textarea{border:0;border-bottom:1px solid #000;border-radius:0;padding:0;min-height:0;background:#fff}
- .sig{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:20px}
- .sig div{border-top:1px solid #000;padding-top:4px;font-size:10pt;min-height:60px}
+ @page{size:A4;margin:10mm}
+ body{background:#fff;color:#000;font-size:9.5pt;line-height:1.3}body::before{display:none}
+ :root,:root[data-theme="dark"]{color-scheme:light;--cd:#fff;--ink:#000;--mut:#333;--br:#888;--bg:#fff;--g:#fff;--rt:#000;--y:#000;--acc:#000;--wb:#fff;--wt:#000}
+ .np,header,nav.st,#p1,.btn,.acts,.chips{display:none!important}
+ .wrap{max-width:none}main{padding:0;gap:8px}#p2{display:flex!important}.po{display:block}
+ .ctx{position:static;color:#000;background:#fff;border:1px solid #000;border-radius:6px;padding:6px 10px}.ctx b{color:#000}.ctx .k{color:#333}
+ #dl{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+ .dc{break-inside:avoid;border-color:#000;padding:6px 8px}.gd{border:1px solid #999;font-size:8pt;padding:4px 6px;margin:4px 0}
+ .cells{grid-template-columns:repeat(auto-fill,minmax(60px,1fr));gap:3px}.cell{padding:2px 4px}.cell b{font-size:10pt}.cell span{font-size:7.5pt}
+ .sp{padding:3px 0}.sp b{font-size:10pt}h3{font-size:10.5pt}.dh .cc{font-size:8.5pt}
+ .sig{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:14px;break-inside:avoid}.sig div{border-top:1px solid #000;padding-top:4px;min-height:50px}
+ .warn{border:1px solid #000;font-size:8pt}
 }
 </style>
 </head>
@@ -107,156 +102,148 @@ body.dcm .fm{display:block}
 <div><h2>Mulai penghitungan</h2><p class="mut">Cukup masukkan BB dan TB. Identitas pasien bersifat opsional.</p></div>
 <div class="acts"><button class="btn" id="newp" type="button">+ Pasien baru</button><button class="btn" id="simb" type="button">Isi data simulasi</button></div>
 <div class="warn bad" id="cf" hidden role="alert">Semua isian akan dihapus. <div class="acts" style="margin-top:8px"><button class="btn" id="cfy" type="button">Ya, hapus</button><button class="btn" id="cfn" type="button">Batal</button></div></div>
-<span class="sim" id="simtag" hidden>DATA SIMULASI, BUKAN PASIEN NYATA</span>
+<div><span class="sim" id="simtag" hidden>DATA SIMULASI, BUKAN PASIEN NYATA</span></div>
 <div class="row2 big"><div><label for="bb">Berat badan (kg) <span style="color:var(--er)">*</span></label><input id="bb" inputmode="decimal" autocomplete="off" placeholder="mis. 60"></div><div><label for="tb">Tinggi badan (cm) <span style="color:var(--er)">*</span></label><input id="tb" inputmode="decimal" autocomplete="off" placeholder="mis. 165"></div></div>
 <div class="warn" id="w1" hidden></div>
 <section aria-label="Ringkasan ukuran tubuh"><h3 style="margin-bottom:10px">Ringkasan ukuran tubuh</h3>
 <div class="tiles"><div class="tile"><span>Berat badan</span><b id="sbb">—</b><span>kg</span></div><div class="tile"><span>Tinggi badan</span><b id="stb">—</b><span>cm</span></div><div class="tile"><span>BMI (info)</span><b id="sbmi">—</b><span>kg/m²</span></div></div>
-<div class="rs" style="margin-top:10px"><div>Body surface area (BSA)</div><div class="v"><span id="sbsa">—</span> <span class="u">m² · Du Bois</span></div><div style="font-size:12px">Dihitung otomatis: 0,007184 × BB^0,425 × TB^0,725</div></div></section>
+<div class="rs" style="margin-top:10px"><div>Body surface area (BSA)</div><div class="v"><span id="sbsa">—</span> <span class="u">m² · Mosteller</span></div><div style="font-size:12px">Rumus: √(BB × TB ÷ 3600), sama dengan file Excel</div></div></section>
 <details><summary>Data pasien &amp; informasi klinis (opsional) <span class="pill" id="alp" hidden>⚠ Ada catatan alergi</span></summary><div class="fg" id="fa"></div></details>
 <details><summary>Administrasi &amp; petugas (opsional)</summary><div class="fg" id="fb"></div></details>
 <div class="warn"><b>Prototipe — bukan alat klinis tervalidasi.</b> Aplikasi hanya melakukan aritmetika dari instruksi terapi yang telah ditetapkan. Jangan gunakan untuk menetapkan resep, pengenceran, atau pengaturan pompa pada pasien nyata tanpa validasi formal dan pemeriksaan independen.</div>
 <div class="card"><h3>Privasi pasien</h3><p class="mut" style="margin-top:4px">Data hanya berada di memori tab. Muat ulang atau pilih Pasien baru untuk menghapus sesi. File PDF yang Anda simpan berada di perangkat Anda.</p></div>
 <button class="btn pri" id="go" type="button" disabled>Lihat SMART CHART →</button>
-<p class="sub" style="text-align:center;margin:0">BB dan TB saja diperlukan · teks panjang diringkas pada lembar cetak</p>
 </main>
 
 <main id="p2" hidden style="padding-top:0">
 <div class="ctx" role="region" aria-label="Konteks pasien"><div><span class="k">BB</span><b id="cbb">—</b> kg</div><div><span class="k">TB</span><b id="ctb">—</b> cm</div><div><span class="k">BSA</span><b id="cbsa">—</b> m²</div><span class="pill" id="cal" hidden></span><span class="sim" id="csim" hidden>SIMULASI</span><button class="btn np" id="back" type="button">← Ubah data</button></div>
-<div class="po"><h2>Lembar Hitung SMART CHART</h2><div id="pp" class="sub"></div></div>
-<div class="warn bad" id="w0" hidden>Isi BB dan TB di Halaman 1 agar hasil bisa dihitung.</div>
-
-<section class="card mod"><h3><span class="num">1</span>Dosis berdasarkan BB / BSA</h3>
-<div class="row2"><div><label for="m1">Basis perhitungan</label><select id="m1"><option value="kg">BB (mg/kg)</option><option value="m2">BSA (mg/m²)</option></select></div><div><label for="d1" id="l1">Dosis target (mg/kg)</label><input id="d1" inputmode="decimal"></div></div>
-<div style="margin-top:12px;max-width:50%"><label for="fr">Frekuensi (kali/hari)</label><input id="fr" inputmode="numeric" value="1"></div>
-<div class="warn" id="w2" hidden style="margin-top:10px"></div>
-<div class="res"><div class="r">Dosis sekali pemberian<b id="o1">—</b>mg</div><div class="r">Total harian<b id="o2">—</b>mg/hari</div></div>
-<div class="fm" id="f1"></div></section>
-
-<section class="card mod"><h3><span class="num">2</span>Pengenceran &amp; konsentrasi</h3>
-<div class="row2"><div><label for="am">Zat aktif obat</label><input id="am" inputmode="decimal"></div><div><label for="au">Satuan</label><select id="au"><option value="mg">mg</option><option value="mcg">mcg</option></select></div></div>
-<div style="margin-top:12px"><label for="vo">Volume pelarut (mL)</label><input id="vo" inputmode="decimal"></div>
-<div class="chips"><span class="sub">Isi cepat volume:</span><button class="chip" type="button" data-v="10">10 mL</button><button class="chip" type="button" data-v="20">20 mL</button><button class="chip" type="button" data-v="50">50 mL</button><button class="chip" type="button" data-v="100">100 mL</button></div>
-<div class="warn" id="w3" hidden style="margin-top:10px"></div>
-<div class="res"><div class="r">Konsentrasi akhir<b id="o3">—</b>mg/mL</div><div class="r">Setara<b id="o4">—</b>mcg/mL</div></div>
-<div class="fm" id="f2"></div></section>
-
-<section class="card mod"><h3><span class="num">3</span>Kecepatan infus &amp; tetesan</h3>
-<div class="row2"><div><label for="m3">Cara input</label><select id="m3"><option value="rate">Rate langsung (mL/jam)</option><option value="dose">Dosis target (mcg/kg/menit)</option></select></div><div id="dtw" hidden><label for="dt">Dosis target (mcg/kg/menit)</label><input id="dt" inputmode="decimal"></div></div>
-<div style="margin-top:12px"><label for="rate">Rate (mL/jam)</label><input id="rate" inputmode="decimal"></div>
-<div class="sl np"><button class="btn" type="button" id="rm" aria-label="Kurangi 1 mL/jam">−</button><input type="range" id="rsl" min="0" max="300" step="0.5" value="0" aria-label="Rate mL per jam"><button class="btn" type="button" id="rp" aria-label="Tambah 1 mL/jam">+</button></div>
-<div class="warn" id="w4" hidden style="margin-top:10px"></div>
-<div class="res"><div class="r">Syringe / infusion pump<b id="o5">—</b>mL/jam</div><div class="r">Tetes makro (20 gtt/mL)<b id="o6">—</b>gtt/menit</div><div class="r">Tetes mikro (60 gtt/mL)<b id="o7">—</b>gtt/menit</div></div>
-<p class="sub" id="o8" style="margin:8px 0 0"></p>
-<div class="fm" id="f3"></div></section>
-
-<div class="sw np"><input type="checkbox" id="dc"><label for="dc" style="margin:0">Mode double-check (tampilkan rumus dan angka yang dipakai)</label></div>
+<div class="po"><h2 style="font-size:14pt">LEMBAR PERHITUNGAN &amp; PENGOBATAN ANESTESI / INTENSIF (ICU)</h2><div id="pp"></div></div>
+<details class="np" open><summary>Pilih obat yang ditampilkan dan dicetak</summary><div style="padding:0 16px 16px"><div class="chips" id="chips"></div><div class="acts" style="margin-top:10px"><button class="btn" id="all" type="button">Pilih semua</button><button class="btn" id="none" type="button">Kosongkan</button></div></div></details>
+<div id="dl"></div>
+<p class="sub" id="note"></p>
 <div class="sig po"><div>Petugas penghitung<br><span id="sg1"></span></div><div>Petugas verifikasi (independen)<br><span id="sg2"></span></div></div>
-<div class="acts np"><button class="btn pri" id="pr" type="button" style="flex:2">Unduh PDF / Cetak lembar</button></div>
-<p class="sub np" style="margin:0">Pada tampilan bersama (tautan), gunakan menu Export → PDF dari halaman artifact. Pada file yang dibuka langsung, tombol di atas membuka dialog cetak.</p>
-<div class="warn"><b>Prototipe — bukan alat klinis tervalidasi.</b> Peringatan nilai tidak lazim bersifat heuristik umum, bukan batas keselamatan obat. Setiap hasil wajib diperiksa independen oleh petugas kedua.</div>
+<div class="acts np"><button class="btn pri" id="pr" type="button">Unduh PDF / Cetak lembar</button></div>
+<p class="sub np" style="margin:0">Dari tautan artifact, gunakan Export → PDF. Pada file yang dibuka langsung di browser, tombol di atas membuka dialog cetak.</p>
+<div class="warn"><b>Prototipe — bukan alat klinis tervalidasi.</b> Hasil wajib diperiksa independen oleh petugas kedua sebelum dipakai.</div>
 </main>
 </div>
 <script>
 const $=i=>document.getElementById(i);
 const val=i=>{const v=parseFloat(String($(i).value).replace(',','.'));return isFinite(v)?v:NaN};
 const f=(x,d=2)=>isFinite(x)?x.toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
-const fa=x=>f(x,Math.abs(x)<1?3:2);
-const F1=[['nama','Nama / ID pasien'],['rm','Nomor rekam medis'],['usia','Usia (tahun)'],['jk','Jenis kelamin','sel'],['dx','Diagnosis medis','w'],['op','Operasi / tindakan','w'],['hari','Bedah / hari ke-'],['darah','Persiapan darah'],['alergi','Alergi / catatan penting','area']];
+const fv=x=>isFinite(x)?x.toLocaleString('id-ID',{maximumFractionDigits:Math.abs(x)<1?3:2}):'—';
+const fd=x=>x.toLocaleString('id-ID',{maximumFractionDigits:3});
+
+/* ===== DATA OBAT & RUMUS (disalin dari SMART_CHART.xlsx; rumus tidak diubah) ===== */
+const G=(g,b,k)=>(g*b*60)/k;            // (gamma × BB × 60) / k
+const NN=(n,b,k)=>(n/1000*b*60)/k;      // (nano/1000 × BB × 60) / k
+const r10=[1,2,3,4,5,6,7,8,9,10],s10=[10,20,30,40,50,60,70,80,90,100];
+const gd={
+ dopa:['Dopamin (200 mg/vial)','5 mg/cc (5000 mcg/cc)','D5% atau NaCl 0,9%','Ambil 200 mg (1 vial) + cairan pengoplos hingga total 40 cc (atau 250 mg ad 50 cc) dalam spuit 50 cc.','(gamma × BB × 60) ÷ 5000'],
+ dobu:['Dobutamin (250 mg/vial)','5 mg/cc (5000 mcg/cc)','D5% atau NaCl 0,9%','Ambil 250 mg (1 vial) + cairan pengoplos hingga total 50 cc dalam spuit 50 cc.','(gamma × BB × 60) ÷ 5000'],
+ ne100:['Noradrenalin (4 mg/ampul)','0,1 mg/cc (100 mcg/cc)','D5% atau D5NS (Hindari NaCl 0,9% murni)*','Ambil 4 mg (1 ampul = 4 cc) + D5% hingga total 40 cc (atau 5 mg ad 50 cc) dalam spuit 50 cc.','(nano/1000 × BB × 60) ÷ 100'],
+ ne50:['Noradrenalin (0,05 mg/cc)','0,05 mg/cc (50 mcg/cc)','D5% atau D5NS','Ambil 2,5 mg (2,5 cc) + D5% hingga total 50 cc (atau 2 mg ad 40 cc) dalam spuit 50 cc.','(nano/1000 × BB × 60) ÷ 50'],
+ ne12:['Noradrenalin (0,0125 mg/cc)','0,0125 mg/cc (12,5 mcg/cc)','D5% atau D5NS','Ambil 0,625 mg + D5% hingga total 50 cc (atau 0,5 mg ad 40 cc) dalam spuit 50 cc.','(nano/1000 × BB × 60) ÷ 12,5'],
+ adr50:['Adrenalin (1 mg/ampul)','0,05 mg/cc (50 mcg/cc)','D5% atau NaCl 0,9%','Ambil 2,5 mg (2,5 ampul) + pengoplos hingga total 50 cc dalam spuit 50 cc.','(nano/1000 × BB × 60) ÷ 50'],
+ adr12:['Adrenalin (0,0125 mg/cc)','0,0125 mg/cc (12,5 mcg/cc)','D5% atau NaCl 0,9%','Ambil 0,625 mg + pengoplos hingga total 50 cc dalam spuit 50 cc.','(nano/1000 × BB × 60) ÷ 12,5'],
+ milr:['Milrinon (1 mg/cc, vial 10/20 cc)','0,2 mg/cc (200 mcg/cc)','D5% atau NaCl 0,9%','Ambil 10 mg (10 cc) + pengoplos 40 cc = total 50 cc dalam spuit 50 cc.','(gamma × BB × 60) ÷ 200'],
+ nit:['Nitrocyn / NTG (10 mg/ampul = 1 mg/cc)','0,5 mg/cc (500 mcg/cc)','D5% atau NaCl 0,9%','Ambil 25 mg (25 cc) + pengoplos 25 cc = total 50 cc (atau 20 mg ad 40 cc) dalam spuit 50 cc.','(micro × 60) ÷ 500'],
+ prec:['Precedex (200 mcg/2 cc)','4 mcg/cc','NaCl 0,9%','Ambil 200 mcg (1 vial = 2 cc) + NaCl 0,9% 48 cc = total 50 cc dalam spuit 50 cc.','(mcg/kg/jam × BB) ÷ 4'],
+ herb:['Herbezer / Diltiazem (50 mg/vial serbuk)','1 mg/cc (1000 mcg/cc)','NaCl 0,9% atau D5%','Rekonstitusi 50 mg dengan 5 cc WFI/NaCl 0,9%, lalu encerkan hingga total 50 cc dalam spuit 50 cc.','(gamma × BB × 60) ÷ 1000'],
+ perd:['Perdipine / Nicardipine (10 mg/10 cc ampul)','0,2 mg/cc (200 mcg/cc)','NaCl 0,9% atau D5%','Ambil 10 mg (1 ampul = 10 cc) + pengoplos 40 cc = total 50 cc dalam spuit 50 cc.','(gamma × BB × 60) ÷ 200'],
+ hep:['Heparin (5000 IU/cc)','1000 IU/cc','NaCl 0,9%','Ambil 2 cc (10.000 IU) + NaCl 0,9% 8 cc = total 10 cc dalam spuit 10 cc.','Dosis (IU) ÷ 1000 = cc'],
+ tra:['Transamin (100 mg/cc)','100 mg/cc (Murni / sesuai sediaan)','NaCl 0,9% (bila diencerkan)','Dapat diberikan murni (100 mg/cc) atau diencerkan dalam spuit 50 cc / 100 cc NaCl 0,9%.','Dosis (mg/jam) ÷ 100'],
+ pro:['Protamin (10 mg/cc)','10 mg/cc (Murni)','NaCl 0,9% / D5% (bila drip)','Diberikan pelan IV (≥10 menit) untuk menetralisir Heparin (1 mg Protamin per 100 IU Heparin).','Dosis Heparin (IU) ÷ 100 = mg']
+};
+const D=[
+ {id:'dopa',nm:'Dopamin',cc:'5 mg/cc (5000 mcg/cc)',un:'gamma (mcg/kg/mnt)',ds:r10,fn:(x,b)=>(x*b*60)/5000},
+ {id:'dobu',nm:'Dobutamin',cc:'5 mg/cc (5000 mcg/cc)',un:'gamma (mcg/kg/mnt)',ds:r10,fn:(x,b)=>(x*b*60)/5000},
+ {id:'ne100',nm:'Noradrenalin',cc:'0.1 mg/cc (100 mcg/cc)',un:'nano (mcg/kg/mnt)*',ds:[10,25,50,75,100,125,150,175,200,250],fn:(x,b)=>(x/1000*b*60)/100},
+ {id:'ne50',nm:'Noradrenalin',cc:'0.05 mg/cc (50 mcg/cc)',un:'nano (mcg/kg/mnt)*',ds:[10,25,50,75,100,125,150,175,200,250],fn:(x,b)=>(x/1000*b*60)/50},
+ {id:'ne12',nm:'Noradrenalin',cc:'0.0125 mg/cc (12.5 mcg/cc)',un:'nano (mcg/kg/mnt)*',ds:s10,fn:(x,b)=>(x/1000*b*60)/12.5},
+ {id:'adr50',nm:'Adrenalin',cc:'0.05 mg/cc (50 mcg/cc)',un:'nano (mcg/kg/mnt)*',ds:s10,fn:(x,b)=>(x/1000*b*60)/50},
+ {id:'adr12',nm:'Adrenalin',cc:'0.0125 mg/cc (12.5 mcg/cc)',un:'nano (mcg/kg/mnt)*',ds:s10,fn:(x,b)=>(x/1000*b*60)/12.5},
+ {id:'milr',nm:'Milrinon',cc:'0.2 mg/cc (200 mcg/cc)',un:'gamma (mcg/kg/mnt)',ds:[0.25,0.3,0.35,0.4,0.45,0.5,0.55,0.6,0.65,0.7,0.75],fn:(x,b)=>(x*b*60)/200,
+  sp:[['Milrinon Loading (50 mcg/kg (10 mnt))',b=>(50*b*6)/200,'cc/jam']]},
+ {id:'nitl',g:'nit',nm:'Nitrocyn (Low)',cc:'0.5 mg/cc (500 mcg/cc)',un:'micro (mcg/mnt)',ds:[5,10,15,20,25,30,35,40,45,50],fn:(x,b)=>(x*60)/500},
+ {id:'nith',g:'nit',nm:'Nitrocyn (High)',cc:'0.5 mg/cc (500 mcg/cc)',un:'micro (mcg/mnt)',ds:[10,50,100,150,200,250,300,350,400,450],fn:(x,b)=>(x*60)/500},
+ {id:'prec',nm:'Precedex (Dexmedetomidine)',cc:'4 mcg/cc',un:'mcg/kg/jam',ds:[0.1,0.2,0.3,0.4,0.5,0.6,0.7],fn:(x,b)=>(x*b)/4,
+  sp:[['Precedex Loading (1 mcg/kg (10 mnt))',b=>(1*b*6)/4,'cc/jam']]},
+ {id:'herb',nm:'Herbezer (Diltiazem)',cc:'1 mg/cc (1000 mcg/cc)',un:'gamma (mcg/kg/mnt)',ds:[1,2,3,4,5,10,15],fn:(x,b)=>(x*b*60)/1000},
+ {id:'perd',nm:'Perdipine (Nicardipine)',cc:'0.2 mg/cc (200 mcg/cc)',un:'gamma (mcg/kg/mnt)',ds:[0.5,1,2,3,4,5,10],fn:(x,b)=>(x*b*60)/200},
+ {id:'hep',nm:'Heparin',cc:'5000 IU/cc, dosis tabel 1000 IU/cc',sp:[['Heparin (400 IU/kg) (4 x BB x 100 IU)',b=>4*b*100,'unit'],['Heparin (1000 IU/cc) (Volume spuit 10 cc)',b=>(4*b*100)/1000,'cc']]},
+ {id:'pro',nm:'Protamin',cc:'10 mg/cc',sp:[['Protamin (10 mg/cc) (1 mg / 100 IU Heparin)',b=>(4*b*100)/100,'mg']]},
+ {id:'tra',nm:'Transamin',cc:'100 mg/cc',sp:[['Transamin Loading (50 mg/kg (30 mnt))',b=>50*b,'mg'],['Transamin Lanjut (5 mg/kg/jam (100mg/cc))',b=>5*b,'mg/jam'],['Transamin (cc/jam) (Maintenance 100mg/cc)',b=>(5*b)/100,'cc/jam']]}
+];
+const NOTE="*Catatan: Satuan 'nano' pada tabel di atas merujuk pada nanogram/kgBB/menit (1 mcg = 1000 ng). Noradrenalin dianjurkan memakai D5% untuk mencegah oksidasi.";
+$('note').textContent=NOTE;
+
+/* ===== RENDER KARTU OBAT ===== */
+const UP=[];
+D.forEach(d=>{
+ const g=gd[d.g||d.id],a=document.createElement('article');a.className='dc';a.id='c-'+d.id;
+ let h=`<div class="dh"><h3>${d.nm}</h3><span class="cc">${d.cc}</span></div>
+ <div class="gd"><b class="t">TATA CARA PENGOPLOSAN</b><dl><dt>Sediaan</dt><dd>${g[0]}</dd><dt>Konsentrasi akhir</dt><dd>${g[1]}</dd><dt>Cairan pengoplos</dt><dd>${g[2]}</dd><dt>Cara</dt><dd>${g[3]}</dd><dt>Rumus laju</dt><dd>${g[4]}</dd></dl></div>`;
+ if(d.ds)h+=`<div class="cap">${d.un} → cc/jam</div><div class="cells">`+d.ds.map((x,i)=>`<div class="cell"><span>${fd(x)}</span><b id="v-${d.id}-${i}">—</b></div>`).join('')+'</div>';
+ if(d.sp)h+=d.sp.map((s,i)=>`<div class="sp"><span>${s[0]}</span><span><b id="s-${d.id}-${i}">—</b><i>${s[2]}</i></span></div>`).join('');
+ a.innerHTML=h;$('dl').appendChild(a);
+ UP.push(b=>{
+  (d.ds||[]).forEach((x,i)=>$(`v-${d.id}-${i}`).textContent=b>0?fv(d.fn(x,b)):'—');
+  (d.sp||[]).forEach((s,i)=>$(`s-${d.id}-${i}`).textContent=b>0?fv(s[1](b)):'—');
+ });
+ const c=document.createElement('button');c.type='button';c.className='chip';c.textContent=d.nm+(d.cc.match(/^[\d.]+ mg\/cc/)&&/Noradrenalin|Adrenalin/.test(d.nm)?' '+d.cc.split(' ')[0]:'');c.setAttribute('aria-pressed','true');
+ c.onclick=()=>{const on=c.getAttribute('aria-pressed')!=='true';c.setAttribute('aria-pressed',on);a.hidden=!on};
+ c.dataset.id=d.id;$('chips').appendChild(c);
+});
+const setAll=on=>{document.querySelectorAll('#chips .chip').forEach(c=>{c.setAttribute('aria-pressed',on);$('c-'+c.dataset.id).hidden=!on})};
+$('all').onclick=()=>setAll(true);$('none').onclick=()=>setAll(false);
+
+/* ===== FORM IDENTITAS ===== */
+const F1=[['nama','Nama / ID pasien'],['rm','Nomor rekam medis'],['usia','Umur (tahun)'],['jk','Jenis kelamin','sel'],['dx','Diagnosis medis (Dx)','w'],['op','Operasi / tindakan (Op)','w'],['hari','Bedah / hari ke-'],['darah','Persiapan darah'],['alergi','Alergi / catatan penting','area']];
 const F2=[['faskes','Fasilitas kesehatan'],['unit','Unit / ruang'],['tgl','Tanggal penghitungan','date'],['dokter','Dokter pemberi instruksi'],['hitung','Petugas penghitung'],['verif','Petugas verifikasi']];
-function gen(list){return list.map(([id,lb,t])=>{
- const c=(t==='area'||t==='w')?' class="w"':'';
- let el=t==='sel'?`<select id="${id}"><option value="">Pilih jika diketahui</option><option>Laki-laki</option><option>Perempuan</option><option>Tidak dicatat</option></select>`:t==='area'?`<textarea id="${id}"></textarea>`:`<input id="${id}" ${t==='date'?'type="date"':''}>`;
- return `<div${c}><label for="${id}">${lb}</label>${el}</div>`}).join('')}
+const gen=l=>l.map(([id,lb,t])=>{const c=(t==='area'||t==='w')?' class="w"':'';
+ const el=t==='sel'?`<select id="${id}"><option value="">Pilih jika diketahui</option><option>Laki-laki</option><option>Perempuan</option><option>Tidak dicatat</option></select>`:t==='area'?`<textarea id="${id}"></textarea>`:`<input id="${id}" ${t==='date'?'type="date"':''}>`;
+ return `<div${c}><label for="${id}">${lb}</label>${el}</div>`}).join('');
 $('fa').innerHTML=gen(F1);$('fb').innerHTML=gen(F2);
+const ids=[...F1,...F2].map(x=>x[0]);
+
+/* ===== HITUNG ===== */
 let sim=false,S={};
-const W=(id,a)=>{const e=$(id);if(a.length){e.hidden=false;e.innerHTML='<ul>'+a.map(x=>'<li>'+x+'</li>').join('')+'</ul>'}else e.hidden=true};
 function calc(){
  const bb=val('bb'),tb=val('tb'),ok=bb>0&&tb>0;
- const bsa=ok?0.007184*Math.pow(bb,.425)*Math.pow(tb,.725):NaN;
+ const bsa=ok?Math.sqrt((bb*tb)/3600):NaN;      // =IF(AND(B5>0,B6>0),SQRT((B5*B6)/3600),0)
  const bmi=ok?bb/Math.pow(tb/100,2):NaN;
- S={bb,tb,ok,bsa,bmi};
+ S={bb,tb,ok,bsa};
  const w=[];
  if(($('bb').value&&!(bb>0))||($('tb').value&&!(tb>0)))w.push('Masukkan angka lebih besar dari 0.');
  if(bb>0&&(bb<2||bb>250))w.push('BB '+f(bb,1)+' kg tampak tidak lazim. Periksa kembali, mungkin salah ketik.');
  if(tb>0&&(tb<40||tb>230))w.push('TB '+f(tb,1)+' cm tampak tidak lazim. Pastikan satuannya cm, bukan m.');
  if(ok&&(bmi<10||bmi>70))w.push('Kombinasi BB dan TB menghasilkan BMI '+f(bmi,1)+', tampak tidak lazim.');
- W('w1',w);
+ $('w1').hidden=!w.length;$('w1').innerHTML='<ul>'+w.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
  $('sbb').textContent=f(bb,1);$('stb').textContent=f(tb,1);$('sbmi').textContent=f(bmi,1);$('sbsa').textContent=f(bsa,2);
  $('cbb').textContent=f(bb,1);$('ctb').textContent=f(tb,1);$('cbsa').textContent=f(bsa,2);
- $('go').disabled=!ok;$('s2').disabled=!ok;$('s2').title=ok?'':'Isi BB dan TB terlebih dahulu';
+ $('go').disabled=!ok;$('s2').disabled=!ok;
  const al=$('alergi').value.trim();
- $('alergi').classList.toggle('al',!!al);$('alp').hidden=!al;
- $('cal').hidden=!al;$('cal').textContent='⚠ '+al;
+ $('alergi').classList.toggle('al',!!al);$('alp').hidden=!al;$('cal').hidden=!al;$('cal').textContent='⚠ '+al;
  $('simtag').hidden=!sim;$('csim').hidden=!sim;
- $('w0').hidden=ok||$('p2').hidden;
- c1();c2();c3();pr();
-}
-function c1(){
- const m=$('m1').value,d=val('d1'),fr=val('fr')>0?val('fr'):NaN;
- $('l1').textContent='Dosis target ('+(m==='kg'?'mg/kg':'mg/m²')+')';
- const basis=m==='kg'?S.bb:S.bsa,per=d*basis,day=per*fr,w=[];
- if(d>0&&!S.ok)w.push('BB/TB belum valid.');
- if(d>0&&((m==='kg'&&d>100)||(m==='m2'&&d>5000)))w.push('Dosis target tampak sangat besar. Periksa satuan dan angka.');
- if(fr>24)w.push('Frekuensi lebih dari 24 kali/hari tampak tidak lazim.');
- W('w2',w);
- const ok=d>0&&S.ok;
- $('o1').textContent=ok?fa(per):'—';$('o2').textContent=ok&&fr>0?fa(day):'—';
- $('f1').innerHTML=ok?`Dosis sekali = ${fa(d)} ${m==='kg'?'mg/kg':'mg/m²'} × ${m==='kg'?f(S.bb,1)+' kg':f(S.bsa,2)+' m²'} = ${fa(per)} mg<br>Total harian = ${fa(per)} mg × ${f(fr,0)} = ${fa(day)} mg`:'Isi dosis target.'
-}
-function conc(){const a=val('am'),v=val('vo'),u=$('au').value;if(!(a>0&&v>0))return NaN;return (u==='mg'?a:a/1000)/v}
-function c2(){
- const a=val('am'),v=val('vo'),u=$('au').value,c=conc(),w=[];
- if(($('vo').value&&!(v>0))||($('am').value&&!(a>0)))w.push('Isi angka lebih besar dari 0.');
- if(c>100)w.push('Konsentrasi lebih dari 100 mg/mL tampak sangat pekat. Periksa satuan mg/mcg.');
- W('w3',w);
- $('o3').textContent=isFinite(c)?fa(c):'—';$('o4').textContent=isFinite(c)?fa(c*1000):'—';
- $('f2').innerHTML=isFinite(c)?`Konsentrasi = ${f(a,2)} ${u} ${u==='mcg'?'÷ 1000 ':''}÷ ${f(v,1)} mL = ${fa(c)} mg/mL<br>mcg/mL = ${fa(c)} × 1000 = ${fa(c*1000)}`:'Isi zat aktif dan volume pelarut.'
-}
-function c3(){
- const m=$('m3').value,cm=conc()*1000,w=[];let rate;
- $('dtw').hidden=m!=='dose';$('rate').readOnly=m==='dose';
- if(m==='dose'){const dt=val('dt');rate=(dt>0&&S.ok&&cm>0)?dt*S.bb*60/cm:NaN;
-  $('rate').value=isFinite(rate)?String(Math.round(rate*100)/100):'';
-  if(dt>0&&!(cm>0))w.push('Isi konsentrasi pada langkah 2 terlebih dahulu.');
-  $('f3').innerHTML=isFinite(rate)?`Rate = ${fa(dt)} mcg/kg/mnt × ${f(S.bb,1)} kg × 60 ÷ ${fa(cm)} mcg/mL = ${fa(rate)} mL/jam`:'Isi dosis target.'}
- else{rate=val('rate');
-  $('f3').innerHTML=rate>=0?`Makro = ${fa(rate)} × 20 ÷ 60 = ${fa(rate/3)} gtt/mnt<br>Mikro = ${fa(rate)} × 60 ÷ 60 = ${fa(rate)} gtt/mnt`:'Isi rate.'}
- if($('rate').value&&!(rate>=0))w.push('Isi rate dengan angka valid.');
- if(rate>300)w.push('Rate lebih dari 300 mL/jam melebihi rentang pompa umum. Periksa satuan.');
- W('w4',w);
- $('rsl').value=isFinite(rate)?Math.min(rate,300):0;
- const ok=rate>=0;
- $('o5').textContent=ok?f(rate,1):'—';$('o6').textContent=ok?f(rate*20/60,1):'—';$('o7').textContent=ok?f(rate,1):'—';
- $('o8').textContent=(m==='rate'&&ok&&cm>0&&S.ok)?'Dosis yang tersampaikan: '+fa(rate*cm/60/S.bb)+' mcg/kg/menit (memakai konsentrasi langkah 2).':'';
-}
-function pr(){
+ UP.forEach(u=>u(ok?bb:NaN));
  const g=i=>$(i).value.trim()||'—';
- $('pp').innerHTML=`Pasien: ${g('nama')} · RM: ${g('rm')} · Usia: ${g('usia')} · JK: ${g('jk')}<br>Diagnosis: ${g('dx')} · Tindakan: ${g('op')}<br>${g('faskes')} / ${g('unit')} · Tanggal: ${g('tgl')} · Dokter: ${g('dokter')}`+(sim?'<br><b>DATA SIMULASI</b>':'');
- $('sg1').textContent=g('hitung');$('sg2').textContent=g('verif')
+ $('pp').innerHTML=`<div class="sub">Nama: <b>${g('nama')}</b> · Umur: ${g('usia')} th · Dx: ${g('dx')} · Op: ${g('op')} · Bedah/H: ${g('hari')} · Persiapan darah: ${g('darah')}<br>${g('faskes')} / ${g('unit')} · Tanggal: ${g('tgl')} · Dokter: ${g('dokter')}${al?'<br><b>ALERGI / CATATAN: '+al+'</b>':''}${sim?'<br><b>DATA SIMULASI</b>':''}</div>`;
+ $('sg1').textContent=g('hitung');$('sg2').textContent=g('verif');
 }
 function show(n){
  if(n===2&&!S.ok)return;
  $('p1').hidden=n!==1;$('p2').hidden=n!==2;
  $('s1').setAttribute('aria-current',n===1?'step':'false');$('s2').setAttribute('aria-current',n===2?'step':'false');
- $('s1').classList.toggle('done',n===2);
- $('s1').querySelector('.dot').textContent=n===2?'✓':'1';
- window.scrollTo(0,0);calc()
+ $('s1').classList.toggle('done',n===2);$('s1').querySelector('.dot').textContent=n===2?'✓':'1';
+ window.scrollTo(0,0);calc();
 }
-const ids=[...F1,...F2].map(x=>x[0]);
-function hasData(){return ['bb','tb','d1','am','vo','rate','dt',...ids].some(i=>$(i).value.trim())}
-function reset(){['bb','tb','d1','am','vo','rate','dt',...ids].forEach(i=>$(i).value='');$('fr').value='1';$('m1').value='kg';$('m3').value='rate';$('au').value='mg';sim=false;$('cf').hidden=true;show(1)}
+const hasData=()=>['bb','tb',...ids].some(i=>$(i).value.trim());
+function reset(){['bb','tb',...ids].forEach(i=>$(i).value='');sim=false;$('cf').hidden=true;setAll(true);show(1)}
 $('newp').onclick=()=>{hasData()?($('cf').hidden=false):reset()};
 $('cfy').onclick=reset;$('cfn').onclick=()=>$('cf').hidden=true;
-$('simb').onclick=()=>{
- const v={bb:'60',tb:'165',nama:'Pasien Simulasi',usia:'45',jk:'Laki-laki',d1:'1',fr:'2',am:'100',vo:'50',rate:'12'};
- Object.entries(v).forEach(([k,x])=>$(k).value=x);$('m3').value='rate';sim=true;calc()};
+$('simb').onclick=()=>{$('bb').value='60';$('tb').value='165';$('nama').value='Pasien Simulasi';$('usia').value='45';sim=true;calc()};
 $('go').onclick=()=>show(2);$('s1').onclick=()=>show(1);$('s2').onclick=()=>show(2);$('back').onclick=()=>show(1);
-document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{$('vo').value=b.dataset.v;calc()});
-$('rsl').oninput=e=>{if($('m3').value==='rate'){$('rate').value=e.target.value;calc()}};
-const step=d=>{if($('m3').value!=='rate')return;$('rate').value=String(Math.max(0,(val('rate')||0)+d));calc()};
-$('rm').onclick=()=>step(-1);$('rp').onclick=()=>step(1);
-$('dc').onchange=e=>document.body.classList.toggle('dcm',e.target.checked);
 $('pr').onclick=()=>window.print();
 document.addEventListener('input',e=>{if(e.target.id==='bb'||e.target.id==='tb')sim=false;calc()});
 document.addEventListener('change',calc);
