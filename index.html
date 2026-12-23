@@ -73,7 +73,6 @@ summary{min-height:52px;padding:12px 16px;font-weight:700;color:var(--acc);curso
 .b{border:.3mm solid #134322;display:flex;flex-direction:column;background:#fff;min-width:0}
 .b.w3{grid-column:1/-1}
 .note{justify-content:center;padding:2mm;background:#fff5cc;color:#523b10;font-weight:700;font-size:7pt}
-.hw{padding:.8mm 1.4mm;background:#fde8e8;color:#901c1c;font-weight:700;font-size:6.6pt}
 .bh{background:#134322;color:#fff;padding:.8mm 1.4mm;line-height:1.15}.bh b{display:block;font-size:8pt}.bh span{font-size:6.2pt;color:#d5fde1}
 .bg{background:#eef5ee;padding:.8mm 1.4mm;font-size:6.6pt;line-height:1.22;color:#142b20}.bg p{margin:0 0 .5mm}.bg p:last-child{margin:0}.bg b{color:#134322}
 .sheet table{width:100%;border-collapse:collapse;font-size:7.8pt}
@@ -149,13 +148,10 @@ const gd={
  nit:['Nitroglyserin / NTG (10 mg/ampul = 1 mg/cc)','0,5 mg/cc (500 mcg/cc)','D5% atau NaCl 0,9%','Ambil 25 mg (25 cc) + pengoplos 25 cc = total 50 cc (atau 20 mg ad 40 cc) dalam spuit 50 cc.','(micro × 60) ÷ 500'],
  prec:['Precedex (200 mcg/2 cc)','4 mcg/cc','NaCl 0,9%','Ambil 200 mcg (1 vial = 2 cc) + NaCl 0,9% 48 cc = total 50 cc dalam spuit 50 cc.','(mcg/kg/jam × BB) ÷ 4'],
  herb:['Herbezer / Diltiazem (50 mg/vial serbuk)','1 mg/cc (1000 mcg/cc)','NaCl 0,9% atau D5%','Rekonstitusi 50 mg dengan 5 cc WFI/NaCl 0,9%, lalu encerkan hingga total 50 cc dalam spuit 50 cc.','(gamma × BB × 60) ÷ 1000'],
- perd:['Perdipine / Nicardipine (10 mg/10 cc ampul)','0,2 mg/cc (200 mcg/cc)','NaCl 0,9% atau D5%','Ambil 10 mg (1 ampul = 10 cc) + pengoplos 40 cc = total 50 cc dalam spuit 50 cc.','(gamma × BB × 60) ÷ 200'],
- hep:['Heparin (5000 IU/cc)','1000 IU/cc','NaCl 0,9%','Ambil 2 cc (10.000 IU) + NaCl 0,9% 8 cc = total 10 cc dalam spuit 10 cc.','Dosis (IU) ÷ 1000 = cc'],
- tra:['Transamin (100 mg/cc)','100 mg/cc (Murni / sesuai sediaan)','NaCl 0,9% (bila diencerkan)','Dapat diberikan murni (100 mg/cc) atau diencerkan dalam spuit 50 cc / 100 cc NaCl 0,9%.','Dosis (mg/jam) ÷ 100']
+ perd:['Perdipine / Nicardipine (10 mg/10 cc ampul)','0,2 mg/cc (200 mcg/cc)','NaCl 0,9% atau D5%','Ambil 10 mg (1 ampul = 10 cc) + pengoplos 40 cc = total 50 cc dalam spuit 50 cc.','(gamma × BB × 60) ÷ 200']
 };
-/* Konsentrasi akhir: mcg/cc (heparin IU/cc, transamin mg/cc). Jika diubah, ubah juga teks sediaan/cara oplos. */
-const C={dopa:4000,dobu:5000,ne100:100,nit:500,adr50:50,prec:4,herb:1000,perd:200,hep:1000,tra:100};
-const HEP_VOL=10;
+/* Konsentrasi akhir (mcg/cc). Jika diubah, ubah juga teks sediaan/cara oplos. */
+const C={dopa:4000,dobu:5000,ne100:100,nit:500,adr50:50,prec:4,herb:1000,perd:200};
 const D=[
  {id:'dopa',nm:'Dopamin',cc:'4 mg/cc (4000 mcg/cc)',un:'gamma (mcg/kg/mnt)',ds:r10,fn:(x,b)=>(x*b*60)/C.dopa},
  {id:'dobu',nm:'Dobutamin',cc:'5 mg/cc (5000 mcg/cc)',un:'gamma (mcg/kg/mnt)',ds:r10,fn:(x,b)=>(x*b*60)/C.dobu},
@@ -168,9 +164,7 @@ const D=[
  {id:'perd',nm:'Perdipine (Nicardipine)',cc:'0,2 mg/cc (200 mcg/cc)',un:'gamma (mcg/kg/mnt)',ds:[0.5,1,2,3,4,5,10],fn:(x,b)=>(x*b*60)/C.perd}
 ];
 const SP=[
- {rows:[['Precedex Loading (1 mcg/kg (10 mnt))',b=>(1*b*6)/C.prec,'cc/jam']]},
- {nm:'Heparin',g:'hep',rows:[['Heparin (400 IU/kg) (4 x BB x 100 IU)',b=>4*b*100,'unit'],['Heparin (1000 IU/cc) (Volume spuit 10 cc)',b=>(4*b*100)/C.hep,'cc']]},
- {nm:'Transamin',g:'tra',rows:[['Transamin Loading (50 mg/kg (30 mnt))',b=>50*b,'mg'],['Transamin Lanjut (5 mg/kg/jam (100mg/cc))',b=>5*b,'mg/jam'],['Transamin (cc/jam) (Maintenance 100mg/cc)',b=>(5*b)/C.tra,'cc/jam']]}
+ {rows:[['Precedex Loading (1 mcg/kg (10 mnt))',b=>(1*b*6)/C.prec,'cc/jam']]}
 ];
 for(const k in gd)gd[k][4]=gd[k][4].replace(/÷ \d+/,'÷ '+C[k]);
 const NOTE="*Catatan: Satuan 'nano' pada tabel di atas merujuk pada nanogram/kgBB/menit (1 mcg = 1000 ng). Noradrenalin dianjurkan memakai D5% untuk mencegah oksidasi.";
@@ -192,7 +186,7 @@ const nt=document.createElement('section');nt.className='b note';nt.textContent=
 const sp=document.createElement('section');sp.className='b w3';
 sp.innerHTML=`<div class="bh"><b>PERHITUNGAN OBAT KHUSUS &amp; LOADING DOSE</b></div><div class="spb">`+SP.map((e,k)=>{
  const g=e.g?gd[e.g]:null;
- return `<div class="en">${e.nm?`<h4>${e.nm}</h4>${guideHtml(g,true)}`:''}${e.rows.map((r,i)=>`<div class="sr"><span>${r[0]}</span><span><b id="s-${k}-${i}">—</b> <i>${r[2]}</i></span></div>`).join('')}${g?`<div class="rm">Rumus: ${esc(g[4])}</div>`:''}${e.g==='hep'?'<div class="hw" id="hw" hidden></div>':''}</div>`}).join('')+`</div>`;
+ return `<div class="en">${e.nm?`<h4>${e.nm}</h4>${guideHtml(g,true)}`:''}${e.rows.map((r,i)=>`<div class="sr"><span>${r[0]}</span><span><b id="s-${k}-${i}">—</b> <i>${r[2]}</i></span></div>`).join('')}${g?`<div class="rm">Rumus: ${esc(g[4])}</div>`:''}</div>`}).join('')+`</div>`;
 $('dl').appendChild(sp);
 UP.push(b=>SP.forEach((e,k)=>e.rows.forEach((r,i)=>$(`s-${k}-${i}`).textContent=b>0?fv(r[1](b)):'—')));
 
@@ -217,8 +211,6 @@ function calc(){
  if(bb>0&&(bb<2||bb>250))w.push('BB '+f(bb,1)+' kg tampak tidak lazim. Periksa kembali, mungkin salah ketik.');
  if(tb>0&&(tb<40||tb>230))w.push('TB '+f(tb,1)+' cm tampak tidak lazim. Pastikan satuannya cm, bukan m.');
  if(ok&&(bmi<10||bmi>70))w.push('Kombinasi BB dan TB menghasilkan BMI '+f(bmi,1)+', tampak tidak lazim.');
- const hcc=ok?4*bb*100/C.hep:0,hm=hcc>HEP_VOL?'⚠ Heparin '+f(hcc,1)+' cc melebihi sediaan '+HEP_VOL+' cc. Verifikasi dosis dan sediaan sebelum diberikan.':'';
- $('hw').textContent=hm;$('hw').hidden=!hm;if(hm)w.push(hm);
  $('w1').hidden=!w.length;$('w1').innerHTML='<ul>'+w.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
  $('sbb').textContent=f(bb,1);$('stb').textContent=f(tb,1);$('sbmi').textContent=f(bmi,1);$('sbsa').textContent=f(bsa,2);
  $('go').disabled=!ok;$('s2').disabled=!ok;
