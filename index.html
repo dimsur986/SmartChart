@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CATH-DOSE · Cathlab Emergency Drug Dose Calculator · PPJT RSUD Dr. Soetomo</title>
 <meta name="claude:search" content="Lembar hitung obat kegawatdaruratan Cathlab PPJT berdasarkan berat badan, tata letak seperti Excel dalam satu halaman A4 portrait: tabel dosis ke cc/jam untuk obat vasoaktif, dengan cairan pengoplos dan cara oplos di bawah nama tiap obat. Mode gelap atau terang, prototipe tanpa server.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
 :root{--bg:#f0f5f0;--cd:#fff;--ink:#142b20;--mut:#42594b;--br:#b9cbbf;--g:#134322;--y:#f8c314;--acc:#134322;--wb:#fff5cc;--wt:#523b10;--er:#901c1c;--ebg:#fde8e8;--rt:#d5fde1;--ong:#134322;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 :root[data-theme="dark"]{color-scheme:dark;--bg:#0d1912;--cd:#15261c;--ink:#e8f3ea;--mut:#a9c0b0;--br:#36533f;--g:#0a2415;--acc:#f8c314;--wb:#3a2f10;--wt:#f5dfa0;--er:#ff9d9d;--ebg:#3a1a1a}
@@ -27,6 +26,7 @@ nav.st button{display:flex;align-items:center;gap:8px;min-height:44px;border:0;b
 nav.st button:disabled{color:var(--mut);cursor:not-allowed}
 .dot{width:26px;height:26px;border-radius:13px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;background:var(--br);color:var(--ong)}
 nav.st [aria-current="step"] .dot{background:var(--y)}
+:root[data-theme="dark"] nav.st button:not([aria-current="step"]) .dot{color:#fff}
 nav.st .done .dot{background:var(--g);color:#fff}
 .ln{flex:1;height:2px;background:var(--br)}
 main{padding:20px;display:flex;flex-direction:column;gap:16px}
@@ -62,7 +62,7 @@ summary{min-height:52px;padding:12px 16px;font-weight:700;color:var(--acc);curso
 
 /* ===== LEMBAR (selalu putih seperti kertas) ===== */
 #pvw{overflow-x:auto;border-radius:6px}
-.sheet{width:190mm;margin:0 auto;background:#fff;color:#142b20;font:400 6.4pt/1.25 Inter,system-ui,Arial,sans-serif;font-variant-numeric:tabular-nums;border:1px solid #888;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet{width:190mm;margin:0 auto;background:#fff;color:#142b20;font:400 7pt/1.25 Inter,system-ui,Arial,sans-serif;font-variant-numeric:tabular-nums;border:1px solid #888;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .t1{background:#134322;color:#fff;padding:1.6mm 2mm;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:9.5pt}
 .t1 .sm{background:#f8c314;color:#134322;font-size:6.5pt;padding:.3mm 1.5mm;border-radius:1mm}
 .id{display:grid;grid-template-columns:1fr 1fr;gap:0 4mm;padding:1.4mm 2mm;border-bottom:1px solid #134322;font-size:7.4pt}
@@ -71,13 +71,15 @@ summary{min-height:52px;padding:12px 16px;font-weight:700;color:var(--acc);curso
 .id .alr{grid-column:1/-1;background:#fff5cc;color:#523b10;padding:.6mm 1mm;font-weight:700}.id .alr b{color:#523b10}
 .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1.6mm;padding:1.6mm}
 .b{border:.3mm solid #134322;display:flex;flex-direction:column;background:#fff;min-width:0}
-.b.w3{grid-column:span 3}
+.b.w3{grid-column:1/-1}
+.note{justify-content:center;padding:2mm;background:#fff5cc;color:#523b10;font-weight:700;font-size:7pt}
+.hw{padding:.8mm 1.4mm;background:#fde8e8;color:#901c1c;font-weight:700;font-size:6.6pt}
 .bh{background:#134322;color:#fff;padding:.8mm 1.4mm;line-height:1.15}.bh b{display:block;font-size:8pt}.bh span{font-size:6.2pt;color:#d5fde1}
-.bg{background:#eef5ee;padding:.8mm 1.4mm;font-size:6pt;line-height:1.22;color:#142b20}.bg p{margin:0 0 .5mm}.bg p:last-child{margin:0}.bg b{color:#134322}
-.sheet table{width:100%;border-collapse:collapse;font-size:7.2pt}
-.sheet th{background:#fff3a6;color:#134322;font-size:5.8pt;padding:.4mm;border:.2mm solid #b9cbbf;font-weight:700;line-height:1.1}
+.bg{background:#eef5ee;padding:.8mm 1.4mm;font-size:6.6pt;line-height:1.22;color:#142b20}.bg p{margin:0 0 .5mm}.bg p:last-child{margin:0}.bg b{color:#134322}
+.sheet table{width:100%;border-collapse:collapse;font-size:7.8pt}
+.sheet th{background:#fff3a6;color:#134322;font-size:6.4pt;padding:.4mm;border:.2mm solid #b9cbbf;font-weight:700;line-height:1.1}
 .sheet td{border:.2mm solid #b9cbbf;padding:.25mm 1mm;text-align:center}.sheet td.d{color:#42594b}.sheet td.v{font-weight:700}
-.rm{margin-top:auto;padding:.6mm 1.4mm;font-size:5.6pt;color:#42594b;border-top:.2mm solid #b9cbbf}
+.rm{margin-top:auto;padding:.6mm 1.4mm;font-size:6.2pt;color:#42594b;border-top:.2mm solid #b9cbbf}
 .spb{columns:3;column-gap:1.6mm;padding:1mm}
 .en{break-inside:avoid;margin-bottom:1.2mm;border:.2mm solid #b9cbbf}
 .en h4{margin:0;padding:.5mm 1.4mm;background:#dfeadf;font-size:7.2pt;color:#134322}
@@ -89,7 +91,8 @@ summary{min-height:52px;padding:12px 16px;font-weight:700;color:var(--acc);curso
  html,body{background:#fff}body::before{display:none}
  :root,:root[data-theme="dark"]{padding:0}
  .np,header,nav.st,#p1,.ctl{display:none!important}
- .wrap{max-width:none}main#p2{padding:0;display:block!important}#pvw{overflow:visible}
+ .wrap{max-width:none}main#p2:not([hidden]){padding:0;display:block!important}
+ body:has(#p2[hidden])::after{display:block;content:'Buka langkah 2 (SMART CHART) sebelum mencetak.'}#pvw{overflow:visible}
  .sheet{border:0;margin:0}
 }
 </style>
@@ -103,7 +106,7 @@ summary{min-height:52px;padding:12px 16px;font-weight:700;color:var(--acc);curso
 <main id="p1">
 <div><h2>Mulai penghitungan</h2><p class="mut">Cukup masukkan BB dan TB. Identitas pasien bersifat opsional.</p></div>
 <div class="acts"><button class="btn" id="newp" type="button">+ Pasien baru</button><button class="btn" id="simb" type="button">Isi data simulasi</button></div>
-<div class="warn bad" id="cf" hidden role="alert">Semua isian akan dihapus. <div class="acts" style="margin-top:8px"><button class="btn" id="cfy" type="button">Ya, hapus</button><button class="btn" id="cfn" type="button">Batal</button></div></div>
+<div class="warn bad" id="cf" hidden role="alert">Semua isian yang ada akan dihapus. <div class="acts" style="margin-top:8px"><button class="btn" id="cfy" type="button">Ya, lanjutkan</button><button class="btn" id="cfn" type="button">Batal</button></div></div>
 <div><span class="sim" id="simtag" hidden>DATA SIMULASI, BUKAN PASIEN NYATA</span></div>
 <div class="row2 big"><div><label for="bb">Berat badan (kg) <span style="color:var(--er)">*</span></label><input id="bb" inputmode="decimal" autocomplete="off" placeholder="mis. 60"></div><div><label for="tb">Tinggi badan (cm) <span style="color:var(--er)">*</span></label><input id="tb" inputmode="decimal" autocomplete="off" placeholder="mis. 165"></div></div>
 <div class="warn" id="w1" hidden></div>
@@ -123,14 +126,14 @@ summary{min-height:52px;padding:12px 16px;font-weight:700;color:var(--acc);curso
  <div class="t1"><span>LEMBAR PERHITUNGAN &amp; PENGOBATAN CATHLAB PPJT</span><span class="sm" id="csim" hidden>SIMULASI</span></div>
  <div class="id" id="idg"></div>
  <div class="grid" id="dl"></div>
- <div class="ft"><span id="fn"></span><div class="sg"><div>Penghitung: <span id="sg1"></span></div><div>Verifikasi: <span id="sg2"></span></div></div><span style="flex-basis:100%"><b>Prototipe — bukan alat klinis tervalidasi.</b> Hasil wajib diperiksa independen oleh petugas kedua.</span></div>
+ <div class="ft"><div class="sg"><div>Penghitung: <span id="sg1"></span></div><div>Verifikasi: <span id="sg2"></span></div></div><span style="flex-basis:100%"><b>Prototipe — bukan alat klinis tervalidasi.</b> Hasil wajib diperiksa independen oleh petugas kedua.</span></div>
 </div></div>
 <p class="sub ctl" style="margin:0">Dari tautan artifact, gunakan Export → PDF. Pada file yang dibuka langsung di browser, tombol Cetak membuka dialog cetak (pilih A4, portrait, skala 100%).</p>
 </main>
 </div>
 <script>
 const $=i=>document.getElementById(i);
-const val=i=>{const v=parseFloat(String($(i).value).replace(',','.'));return isFinite(v)?v:NaN};
+const val=i=>{const s=String($(i).value).trim();return /^\d+([.,]\d*)?$/.test(s)?parseFloat(s.replace(',','.')):NaN};
 const f=(x,d=2)=>isFinite(x)?x.toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
 const fv=x=>isFinite(x)?x.toLocaleString('id-ID',{maximumFractionDigits:Math.abs(x)<1?3:2}):'—';
 const fd=x=>x.toLocaleString('id-ID',{maximumFractionDigits:3});
@@ -139,7 +142,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 /* ===== DATA OBAT & RUMUS (disalin dari SMART_CHART.xlsx; rumus tidak diubah) ===== */
 const r10=[1,2,3,4,5,6,7,8,9,10],s10=[10,20,30,40,50,60,70,80,90,100];
 const gd={
- dopa:['Dopamin (200 mg/vial)','5 mg/cc (5000 mcg/cc)','D5% atau NaCl 0,9%','Ambil 200 mg (1 vial) + cairan pengoplos hingga total 40 cc (atau 250 mg ad 50 cc) dalam spuit 50 cc.','(gamma × BB × 60) ÷ 5000'],
+ dopa:['Dopamin (200 mg/vial)','4 mg/cc (4000 mcg/cc)','D5% atau NaCl 0,9%','Ambil 200 mg (1 vial) + cairan pengoplos hingga total 50 cc dalam spuit 50 cc.','(gamma × BB × 60) ÷ 5000'],
  dobu:['Dobutamin (250 mg/vial)','5 mg/cc (5000 mcg/cc)','D5% atau NaCl 0,9%','Ambil 250 mg (1 vial) + cairan pengoplos hingga total 50 cc dalam spuit 50 cc.','(gamma × BB × 60) ÷ 5000'],
  ne100:['Noradrenalin (4 mg/ampul)','0,1 mg/cc (100 mcg/cc)','D5% atau D5NS (Hindari NaCl 0,9% murni)*','Ambil 4 mg (1 ampul = 4 cc) + D5% hingga total 40 cc (atau 5 mg ad 50 cc) dalam spuit 50 cc.','(nano/1000 × BB × 60) ÷ 100'],
  adr50:['Adrenalin (1 mg/ampul)','0,05 mg/cc (50 mcg/cc)','D5% atau NaCl 0,9%','Ambil 2,5 mg (2,5 ampul) + pengoplos hingga total 50 cc dalam spuit 50 cc.','(nano/1000 × BB × 60) ÷ 50'],
@@ -150,29 +153,32 @@ const gd={
  hep:['Heparin (5000 IU/cc)','1000 IU/cc','NaCl 0,9%','Ambil 2 cc (10.000 IU) + NaCl 0,9% 8 cc = total 10 cc dalam spuit 10 cc.','Dosis (IU) ÷ 1000 = cc'],
  tra:['Transamin (100 mg/cc)','100 mg/cc (Murni / sesuai sediaan)','NaCl 0,9% (bila diencerkan)','Dapat diberikan murni (100 mg/cc) atau diencerkan dalam spuit 50 cc / 100 cc NaCl 0,9%.','Dosis (mg/jam) ÷ 100']
 };
+/* Konsentrasi akhir: mcg/cc (heparin IU/cc, transamin mg/cc). Jika diubah, ubah juga teks sediaan/cara oplos. */
+const C={dopa:4000,dobu:5000,ne100:100,nit:500,adr50:50,prec:4,herb:1000,perd:200,hep:1000,tra:100};
+const HEP_VOL=10;
 const D=[
- {id:'dopa',nm:'Dopamin',cc:'5 mg/cc (5000 mcg/cc)',un:'gamma (mcg/kg/mnt)',ds:r10,fn:(x,b)=>(x*b*60)/5000},
- {id:'dobu',nm:'Dobutamin',cc:'5 mg/cc (5000 mcg/cc)',un:'gamma (mcg/kg/mnt)',ds:r10,fn:(x,b)=>(x*b*60)/5000},
- {id:'ne100',nm:'Noradrenalin',cc:'0.1 mg/cc (100 mcg/cc)',un:'nano (mcg/kg/mnt)*',ds:[10,25,50,75,100,125,150,175,200,250],fn:(x,b)=>(x/1000*b*60)/100},
- {id:'nitl',g:'nit',nm:'Nitroglyserin (Low)',cc:'0.5 mg/cc (500 mcg/cc)',un:'micro (mcg/mnt)',ds:[5,10,15,20,25,30,35,40,45,50],fn:(x,b)=>(x*60)/500},
- {id:'nith',g:'nit',nm:'Nitroglyserin (High)',cc:'0.5 mg/cc (500 mcg/cc)',un:'micro (mcg/mnt)',ds:[10,50,100,150,200,250,300,350,400,450],fn:(x,b)=>(x*60)/500},
- {id:'adr50',nm:'Adrenalin',cc:'0.05 mg/cc (50 mcg/cc)',un:'nano (mcg/kg/mnt)*',ds:s10,fn:(x,b)=>(x/1000*b*60)/50},
- {id:'prec',nm:'Precedex',cc:'4 mcg/cc (Dexmedetomidine)',un:'mcg/kg/jam',ds:[0.1,0.2,0.3,0.4,0.5,0.6,0.7],fn:(x,b)=>(x*b)/4},
- {id:'herb',nm:'Herbezer (Diltiazem)',cc:'1 mg/cc (1000 mcg/cc)',un:'gamma (mcg/kg/mnt)',ds:[1,2,3,4,5,10,15],fn:(x,b)=>(x*b*60)/1000},
- {id:'perd',nm:'Perdipine (Nicardipine)',cc:'0.2 mg/cc (200 mcg/cc)',un:'gamma (mcg/kg/mnt)',ds:[0.5,1,2,3,4,5,10],fn:(x,b)=>(x*b*60)/200}
+ {id:'dopa',nm:'Dopamin',cc:'4 mg/cc (4000 mcg/cc)',un:'gamma (mcg/kg/mnt)',ds:r10,fn:(x,b)=>(x*b*60)/C.dopa},
+ {id:'dobu',nm:'Dobutamin',cc:'5 mg/cc (5000 mcg/cc)',un:'gamma (mcg/kg/mnt)',ds:r10,fn:(x,b)=>(x*b*60)/C.dobu},
+ {id:'ne100',nm:'Noradrenalin',cc:'0,1 mg/cc (100 mcg/cc)',un:'nano (ng/kg/mnt)*',ds:[10,25,50,75,100,125,150,175,200,250],fn:(x,b)=>(x/1000*b*60)/C.ne100},
+ {id:'nitl',g:'nit',nm:'Nitroglyserin (Low)',cc:'0,5 mg/cc (500 mcg/cc)',un:'micro (mcg/mnt)',ds:[5,10,15,20,25,30,35,40,45,50],fn:(x,b)=>(x*60)/C.nit},
+ {id:'nith',g:'nit',nm:'Nitroglyserin (High)',cc:'0,5 mg/cc (500 mcg/cc)',un:'micro (mcg/mnt)',ds:[10,50,100,150,200,250,300,350,400,450],fn:(x,b)=>(x*60)/C.nit},
+ {id:'adr50',nm:'Adrenalin',cc:'0,05 mg/cc (50 mcg/cc)',un:'nano (ng/kg/mnt)*',ds:s10,fn:(x,b)=>(x/1000*b*60)/C.adr50},
+ {id:'prec',nm:'Precedex',cc:'4 mcg/cc (Dexmedetomidine)',un:'mcg/kg/jam',ds:[0.1,0.2,0.3,0.4,0.5,0.6,0.7],fn:(x,b)=>(x*b)/C.prec},
+ {id:'herb',nm:'Herbezer (Diltiazem)',cc:'1 mg/cc (1000 mcg/cc)',un:'gamma (mcg/kg/mnt)',ds:[1,2,3,4,5,10,15],fn:(x,b)=>(x*b*60)/C.herb},
+ {id:'perd',nm:'Perdipine (Nicardipine)',cc:'0,2 mg/cc (200 mcg/cc)',un:'gamma (mcg/kg/mnt)',ds:[0.5,1,2,3,4,5,10],fn:(x,b)=>(x*b*60)/C.perd}
 ];
 const SP=[
- {rows:[['Precedex Loading (1 mcg/kg (10 mnt))',b=>(1*b*6)/4,'cc/jam']]},
- {nm:'Heparin',g:'hep',rows:[['Heparin (400 IU/kg) (4 x BB x 100 IU)',b=>4*b*100,'unit'],['Heparin (1000 IU/cc) (Volume spuit 10 cc)',b=>(4*b*100)/1000,'cc']]},
- {nm:'Transamin',g:'tra',rows:[['Transamin Loading (50 mg/kg (30 mnt))',b=>50*b,'mg'],['Transamin Lanjut (5 mg/kg/jam (100mg/cc))',b=>5*b,'mg/jam'],['Transamin (cc/jam) (Maintenance 100mg/cc)',b=>(5*b)/100,'cc/jam']]}
+ {rows:[['Precedex Loading (1 mcg/kg (10 mnt))',b=>(1*b*6)/C.prec,'cc/jam']]},
+ {nm:'Heparin',g:'hep',rows:[['Heparin (400 IU/kg) (4 x BB x 100 IU)',b=>4*b*100,'unit'],['Heparin (1000 IU/cc) (Volume spuit 10 cc)',b=>(4*b*100)/C.hep,'cc']]},
+ {nm:'Transamin',g:'tra',rows:[['Transamin Loading (50 mg/kg (30 mnt))',b=>50*b,'mg'],['Transamin Lanjut (5 mg/kg/jam (100mg/cc))',b=>5*b,'mg/jam'],['Transamin (cc/jam) (Maintenance 100mg/cc)',b=>(5*b)/C.tra,'cc/jam']]}
 ];
+for(const k in gd)gd[k][4]=gd[k][4].replace(/÷ \d+/,'÷ '+C[k]);
 const NOTE="*Catatan: Satuan 'nano' pada tabel di atas merujuk pada nanogram/kgBB/menit (1 mcg = 1000 ng). Noradrenalin dianjurkan memakai D5% untuk mencegah oksidasi.";
-$('fn').textContent=NOTE;
 const sed=s=>{const m=s.match(/\((.*)\)\s*$/);return m?m[1]:s};
 
 /* ===== RENDER LEMBAR ===== */
 const UP=[];
-const guideHtml=(g,withConc)=>`<div class="bg"><p><b>Sediaan:</b> ${esc(sed(g[0]))}</p>${withConc?`<p><b>Konsentrasi akhir:</b> ${esc(g[1])}</p>`:''}<p><b>Cairan pengoplos:</b> ${esc(g[2])}</p><p><b>Cara oplos:</b> ${esc(g[3])}</p></div>`;
+const guideHtml=([nama,pekat,cairan,oplos],withConc)=>`<div class="bg"><p><b>Sediaan:</b> ${esc(sed(nama))}</p>${withConc?`<p><b>Konsentrasi akhir:</b> ${esc(pekat)}</p>`:''}<p><b>Cairan pengoplos:</b> ${esc(cairan)}</p><p><b>Cara oplos:</b> ${esc(oplos)}</p></div>`;
 D.forEach(d=>{
  const g=gd[d.g||d.id];
  const h=document.createElement('section');h.className='b';
@@ -182,15 +188,16 @@ D.forEach(d=>{
  $('dl').appendChild(h);
  UP.push(b=>d.ds.forEach((x,i)=>$(`v-${d.id}-${i}`).textContent=b>0?fv(d.fn(x,b)):'—'));
 });
+const nt=document.createElement('section');nt.className='b note';nt.textContent=NOTE;$('dl').appendChild(nt);
 const sp=document.createElement('section');sp.className='b w3';
 sp.innerHTML=`<div class="bh"><b>PERHITUNGAN OBAT KHUSUS &amp; LOADING DOSE</b></div><div class="spb">`+SP.map((e,k)=>{
  const g=e.g?gd[e.g]:null;
- return `<div class="en">${e.nm?`<h4>${e.nm}</h4>${guideHtml(g,true)}`:''}${e.rows.map((r,i)=>`<div class="sr"><span>${r[0]}</span><span><b id="s-${k}-${i}">—</b> <i>${r[2]}</i></span></div>`).join('')}${g?`<div class="rm">Rumus: ${esc(g[4])}</div>`:''}</div>`}).join('')+`</div>`;
+ return `<div class="en">${e.nm?`<h4>${e.nm}</h4>${guideHtml(g,true)}`:''}${e.rows.map((r,i)=>`<div class="sr"><span>${r[0]}</span><span><b id="s-${k}-${i}">—</b> <i>${r[2]}</i></span></div>`).join('')}${g?`<div class="rm">Rumus: ${esc(g[4])}</div>`:''}${e.g==='hep'?'<div class="hw" id="hw" hidden></div>':''}</div>`}).join('')+`</div>`;
 $('dl').appendChild(sp);
 UP.push(b=>SP.forEach((e,k)=>e.rows.forEach((r,i)=>$(`s-${k}-${i}`).textContent=b>0?fv(r[1](b)):'—')));
 
 /* ===== FORM IDENTITAS ===== */
-const F1=[['nama','Nama / ID pasien'],['rm','Nomor rekam medis'],['usia','Umur (tahun)'],['jk','Jenis kelamin','sel'],['dx','Diagnosis medis (Dx)','w'],['op','Operasi / tindakan (Op)','w'],['hari','Bedah / tindakan'],['darah','Persiapan darah'],['alergi','Alergi / catatan penting','area']];
+const F1=[['nama','Nama / ID pasien'],['rm','Nomor rekam medis'],['usia','Umur (tahun)'],['jk','Jenis kelamin','sel'],['dx','Diagnosis medis (Dx)','w'],['op','Operasi / tindakan (Op)','w'],['hari','Hari / tanggal tindakan'],['darah','Persiapan darah'],['alergi','Alergi / catatan penting','area']];
 const F2=[['faskes','Fasilitas kesehatan'],['unit','Unit / ruang'],['tgl','Tanggal penghitungan','date'],['dokter','Dokter pemberi instruksi'],['hitung','Petugas penghitung'],['verif','Petugas verifikasi']];
 const gen=l=>l.map(([id,lb,t])=>{const c=(t==='area'||t==='w')?' class="w"':'';
  const el=t==='sel'?`<select id="${id}"><option value="">Pilih jika diketahui</option><option>Laki-laki</option><option>Perempuan</option><option>Tidak dicatat</option></select>`:t==='area'?`<textarea id="${id}"></textarea>`:`<input id="${id}" ${t==='date'?'type="date"':''}>`;
@@ -199,17 +206,19 @@ $('fa').innerHTML=gen(F1);$('fb').innerHTML=gen(F2);
 const ids=[...F1,...F2].map(x=>x[0]);
 
 /* ===== HITUNG ===== */
-let sim=false,S={},fit=true;
+let sim=false,S={},fit=window.innerWidth>=600,pend;
 function calc(){
  const bb=val('bb'),tb=val('tb'),ok=bb>0&&tb>0;
  const bsa=ok?Math.sqrt((bb*tb)/3600):NaN;      // =IF(AND(B5>0,B6>0),SQRT((B5*B6)/3600),0)
  const bmi=ok?bb/Math.pow(tb/100,2):NaN;
  S={bb,tb,ok,bsa};
  const w=[];
- if(($('bb').value&&!(bb>0))||($('tb').value&&!(tb>0)))w.push('Masukkan angka lebih besar dari 0.');
+ if(($('bb').value&&!(bb>0))||($('tb').value&&!(tb>0)))w.push('Isi hanya angka lebih besar dari 0, contoh 60 atau 60,5. Dosis tidak dihitung sebelum BB dan TB valid.');
  if(bb>0&&(bb<2||bb>250))w.push('BB '+f(bb,1)+' kg tampak tidak lazim. Periksa kembali, mungkin salah ketik.');
  if(tb>0&&(tb<40||tb>230))w.push('TB '+f(tb,1)+' cm tampak tidak lazim. Pastikan satuannya cm, bukan m.');
  if(ok&&(bmi<10||bmi>70))w.push('Kombinasi BB dan TB menghasilkan BMI '+f(bmi,1)+', tampak tidak lazim.');
+ const hcc=ok?4*bb*100/C.hep:0,hm=hcc>HEP_VOL?'⚠ Heparin '+f(hcc,1)+' cc melebihi sediaan '+HEP_VOL+' cc. Verifikasi dosis dan sediaan sebelum diberikan.':'';
+ $('hw').textContent=hm;$('hw').hidden=!hm;if(hm)w.push(hm);
  $('w1').hidden=!w.length;$('w1').innerHTML='<ul>'+w.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
  $('sbb').textContent=f(bb,1);$('stb').textContent=f(tb,1);$('sbmi').textContent=f(bmi,1);$('sbsa').textContent=f(bsa,2);
  $('go').disabled=!ok;$('s2').disabled=!ok;
@@ -219,9 +228,12 @@ function calc(){
  UP.forEach(u=>u(ok?bb:NaN));
  const g=i=>esc($(i).value.trim()||'—');
  $('idg').innerHTML=`<div><b>Nama</b><span>${g('nama')}</span></div><div><b>Dx</b><span>${g('dx')}</span></div>
- <div><b>Umur</b><span>${g('usia')} tahun</span></div><div><b>Op</b><span>${g('op')}</span></div>
- <div><b>BB (kg)</b><span>${f(bb,1)} kg &nbsp; · &nbsp; BSA ${f(bsa,2)} m² (Mosteller)</span></div><div><b>Bedah / tindakan</b><span>${g('hari')}</span></div>
- <div><b>TB (cm)</b><span>${f(tb,1)} cm</span></div><div><b>Persiapan Darah</b><span>${g('darah')}</span></div>`+(al?`<div class="alr"><b>ALERGI / CATATAN</b><span>${esc(al)}</span></div>`:'');
+ <div><b>Umur</b><span>${$('usia').value.trim()?g('usia')+' tahun':'—'}</span></div><div><b>Op</b><span>${g('op')}</span></div>
+ <div><b>BB (kg)</b><span>${f(bb,1)} kg &nbsp; · &nbsp; BSA ${f(bsa,2)} m² (Mosteller)</span></div><div><b>Hari / tgl tindakan</b><span>${g('hari')}</span></div>
+ <div><b>TB (cm)</b><span>${f(tb,1)} cm</span></div><div><b>Persiapan Darah</b><span>${g('darah')}</span></div>
+ <div><b>No. RM</b><span>${g('rm')}</span></div><div><b>Jenis kelamin</b><span>${g('jk')}</span></div>
+ <div><b>Tanggal hitung</b><span>${esc($('tgl').value.split('-').reverse().join('/')||'—')}</span></div><div><b>Dokter instruksi</b><span>${g('dokter')}</span></div>
+ <div><b>Faskes</b><span>${g('faskes')}</span></div><div><b>Unit / ruang</b><span>${g('unit')}</span></div>`+(al?`<div class="alr"><b>ALERGI / CATATAN</b><span>${esc(al)}</span></div>`:'');
  $('sg1').textContent=$('hitung').value.trim();$('sg2').textContent=$('verif').value.trim();
  pv();
 }
@@ -231,7 +243,7 @@ function pv(){if($('p2').hidden)return;const s=$('sheet');s.style.width='190mm';
 function fitPrint(){const s=$('sheet');s.style.zoom=1;s.style.width='190mm';const av=277*PX;let h=s.scrollHeight;if(h>av){const z=av/h*0.985;s.style.zoom=z;s.style.width=(190/z)+'mm'}}
 window.addEventListener('beforeprint',fitPrint);window.addEventListener('afterprint',pv);window.addEventListener('resize',pv);
 $('zm').onclick=()=>{fit=!fit;pv()};
-$('pr').onclick=()=>window.print();
+$('pr').onclick=()=>{fitPrint();window.print()};
 function show(n){
  if(n===2&&!S.ok)return;
  $('p1').hidden=n!==1;$('p2').hidden=n!==2;
@@ -241,11 +253,13 @@ function show(n){
 }
 const hasData=()=>['bb','tb',...ids].some(i=>$(i).value.trim());
 function reset(){['bb','tb',...ids].forEach(i=>$(i).value='');sim=false;$('cf').hidden=true;show(1)}
-$('newp').onclick=()=>{hasData()?($('cf').hidden=false):reset()};
-$('cfy').onclick=reset;$('cfn').onclick=()=>$('cf').hidden=true;
-$('simb').onclick=()=>{$('bb').value='60';$('tb').value='165';$('nama').value='Pasien Simulasi';$('usia').value='45';sim=true;calc()};
+const ask=a=>{pend=a;hasData()?($('cf').hidden=false):a()};
+$('newp').onclick=()=>ask(reset);
+$('cfy').onclick=()=>pend();$('cfn').onclick=()=>$('cf').hidden=true;
+function simulate(){reset();$('bb').value='60';$('tb').value='165';$('nama').value='Pasien Simulasi';$('usia').value='45';sim=true;calc()}
+$('simb').onclick=()=>ask(simulate);
 $('go').onclick=()=>show(2);$('s1').onclick=()=>show(1);$('s2').onclick=()=>show(2);$('back').onclick=()=>show(1);
-document.addEventListener('input',e=>{if(e.target.id==='bb'||e.target.id==='tb')sim=false;calc()});
+document.addEventListener('input',e=>{calc()});
 document.addEventListener('change',calc);
 const TB=$('tg');
 function theme(t){document.documentElement.setAttribute('data-theme',t);TB.textContent=t==='dark'?'☀ Terang':'☾ Gelap';TB.setAttribute('aria-pressed',t==='dark');try{localStorage.setItem('sc-theme',t)}catch(e){}}
